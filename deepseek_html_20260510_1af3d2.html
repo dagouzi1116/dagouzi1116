@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Hearttopia · 心托邦攻略站 | 完整角色路线&全结局解锁</title>
+    <!-- Google Font & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fff6f0 0%, #ffece4 100%);
+            color: #2e2a28;
+            line-height: 1.45;
+            scroll-behavior: smooth;
+        }
+
+        /* 柔和容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* 头部 */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d96459, #f6a7a1);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero h1 i {
+            background: none;
+            color: #e67a6b;
+            font-size: 2.6rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #7f5e52;
+            margin-top: 0.6rem;
+            font-weight: 400;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .badge {
+            background: #ffe1d4;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #bc6f5c;
+            letter-spacing: 0.3px;
+            margin-bottom: 1rem;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background: rgba(255, 248, 243, 0.9);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+            padding: 1.5rem 1.8rem;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #ffede3;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 6px solid #e67a6b;
+            padding-left: 1rem;
+            color: #3d2a22;
+        }
+        .section-title i {
+            color: #e67a6b;
+            font-size: 1.6rem;
+        }
+
+        /* 需求分析网格 */
+        .needs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .need-item {
+            background: #fff5ef;
+            border-radius: 1.5rem;
+            padding: 1rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1px solid #ffe0d4;
+            transition: all 0.2s;
+        }
+        .need-item i {
+            font-size: 1.8rem;
+            color: #e67a6b;
+            width: 40px;
+            text-align: center;
+        }
+        .need-text h4 {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .need-text p {
+            font-size: 0.8rem;
+            color: #876b5e;
+        }
+
+        /* 角色攻略卡片组 */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+        .char-card {
+            background: #fffaf7;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid #ffe0d0;
+        }
+        .char-header {
+            background: #fff1ea;
+            padding: 1.2rem 1.2rem 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 2px solid #ffe0d0;
+        }
+        .char-avatar {
+            width: 64px;
+            height: 64px;
+            background: #ffe1d4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #bc6f5c;
+        }
+        .char-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4a332b;
+        }
+        .char-role {
+            font-size: 0.75rem;
+            background: #ffe1d4;
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            margin-top: 4px;
+            color: #b35f4a;
+        }
+        .char-detail {
+            padding: 1.2rem;
+        }
+        .fav-list {
+            background: #fff2ea;
+            border-radius: 1rem;
+            padding: 0.7rem 1rem;
+            margin: 0.8rem 0;
+            font-size: 0.85rem;
+        }
+        .fav-list i {
+            width: 24px;
+            color: #e67a6b;
+        }
+        .option-tip {
+            font-size: 0.85rem;
+            margin-top: 12px;
+            border-top: 1px dashed #ffd9cb;
+            padding-top: 10px;
+        }
+        .good-choice {
+            background: #eef6e8;
+            border-radius: 20px;
+            padding: 0.2rem 0.6rem;
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #4b6e3b;
+        }
+        .heart-icon {
+            color: #e67a6b;
+        }
+
+        /* 双栏布局关键事件+结局 */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+        .event-list {
+            list-style: none;
+        }
+        .event-list li {
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #ffede3;
+            display: flex;
+            gap: 12px;
+        }
+        .event-date {
+            font-weight: 700;
+            color: #e67a6b;
+            min-width: 70px;
+        }
+        .ending-badge {
+            background: #fbe9e3;
+            border-radius: 30px;
+            padding: 0.4rem 0.8rem;
+            font-weight: 600;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-bottom: 6px;
+            color: #b75e4a;
+        }
+        .tips-box {
+            background: #fff2ea;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-top: 1rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 780px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .container {
+                padding: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #ffded0;
+            font-size: 0.8rem;
+            color: #ab8a7a;
+        }
+
+        button, .fake-link {
+            cursor: default;
+        }
+        .highlight {
+            background: #fff0e6;
+            border-radius: 12px;
+            padding: 2px 6px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- 英雄区 -->
+    <div class="hero">
+        <div class="badge"><i class="fas fa-map-signs"></i> 完全攻略 · 心之指引</div>
+        <h1>
+            <i class="fas fa-heart"></i> 
+            Hearttopia 攻略战
+        </h1>
+        <p>全角色路线 · 关键分支选项 · 全结局解锁条件 · 好感度最大化指南</p>
+        <p style="font-size: 0.9rem; margin-top: 10px;">✨ 一站式「心托邦」玩家必备手册 ✨</p>
+    </div>
+
+    <!-- 用户需求分析区 (MVP核心洞察) -->
+    <div class="card" style="margin-bottom: 2rem; background: #fffaf5;">
+        <div class="section-title" style="border-left-color: #d9a78b;">
+            <i class="fas fa-users-viewfinder"></i> 
+            📊 用户需求分析 · 攻略战依据
+        </div>
+        <div class="needs-grid">
+            <div class="need-item"><i class="fas fa-compass"></i><div class="need-text"><h4>快速定位角色攻略</h4><p>玩家需要高好感度路线，避免选项踩雷</p></div></div>
+            <div class="need-item"><i class="fas fa-code-branch"></i><div class="need-text"><h4>关键分支可视化</h4><p>章节/事件中哪个选项影响结局&好感数值</p></div></div>
+            <div class="need-item"><i class="fas fa-trophy"></i><div class="need-text"><h4>全结局达成条件</h4><p>真爱/友情/隐藏结局门槛一目了然</p></div></div>
+            <div class="need-item"><i class="fas fa-gift"></i><div class="need-text"><h4>好感度系统解析</h4><p>礼物偏好/完美约会选项/限时事件提醒</p></div></div>
+            <div class="need-item"><i class="fas fa-mobile-alt"></i><div class="need-text"><h4>便捷·轻量查阅</h4><p>手机/PC双适配，随时翻查不走弯路</p></div></div>
+        </div>
+        <p style="font-size: 0.85rem; color:#9b6e5c; margin-top: 8px;"><i class="fas fa-check-circle" style="color:#e67a6b;"></i> MVP已覆盖以上核心诉求 — 角色礼物/关键选项/结局树，后续迭代可增加互动路线图 & 存档模拟器。</p>
+    </div>
+
+    <!-- 角色攻略部分 (核心) -->
+    <div>
+        <div class="section-title">
+            <i class="fas fa-user-friends"></i> 
+            🌸 主要角色 · 深度攻略
+        </div>
+        <div class="characters-grid">
+            <!-- 角色1: Emma -->
+            <div class="char-card">
+                <div class="char-header">
+                    <div class="char-avatar"><i class="fas fa-book-open"></i></div>
+                    <div><div class="char-name">艾玛 · Emma</div><div class="char-role">📖 花香书屋店主</div></div>
+                </div>
+                <div class="char-detail">
+                    <div class="fav-list"><i class="fas fa-heart heart-icon"></i> <strong>好感偏好</strong> · 古典文学｜薰衣草花束｜自制曲奇<br>
+                    <i class="fas fa-times-circle" style="color:#c98976;"></i> 讨厌：喧闹场合、科技手环</div>
+                    <div><i class="fas fa-star-of-life" style="color:#e67a6b;"></i> <strong>重要选项参考</strong></div>
+                    <div class="option-tip">📌 林中漫步事件 <span class="good-choice">✔ 选择“聊聊她正在读的诗集” +12好感</span> ❌ “急着赶路” -5好感</div>
+                    <div class="option-tip">📌 冬季祭典 <span class="good-choice">✔ 赠予「手织围巾」(最佳礼物) 大幅提升</span> → 解锁专属CG</div>
+                    <div class="option-tip"><i class="fas fa-gem"></i> 个人结局条件：好感≥85 & 触发雨天书房剧情 → 温情结局/告白成功</div>
+                </div>
+            </div>
+            <!-- 角色2: Liam 园艺师 -->
+            <div class="char-card">
+                <div class="char-header">
+                    <div class="char-avatar"><i class="fas fa-seedling"></i></div>
+                    <div><div class="char-name">利亚姆 · Liam</div><div class="char-role">🌿 绿野园艺师</div></div>
+                </div>
+                <div class="char-detail">
+                    <div class="fav-list"><i class="fas fa-heart heart-icon"></i> <strong>好感偏好</strong> · 稀有花种｜手作木雕｜户外野餐篮<br>
+                    <i class="fas fa-skull-crosswalk"></i> 讨厌：塑料制品、速食便当</div>
+                    <div class="option-tip">🌻 建设温室事件 <span class="good-choice">✔ “一起设计可持续花园” +15好感</span> ❌ “按部就班” 无变化</div>
+                    <div class="option-tip">🌙 星光露营 <span class="good-choice">✔ 分享童年故事 → 开启“治愈之夜”特殊剧情</span></div>
+                    <div class="option-tip">💚 隐藏友情/恋人结局：好感≥90，完成「复原古老花园」任务线</div>
+                </div>
+            </div>
+            <!-- 角色3: Sophia 音乐家 -->
+            <div class="char-card">
+                <div class="char-header">
+                    <div class="char-avatar"><i class="fas fa-music"></i></div>
+                    <div><div class="char-name">索菲亚 · Sophia</div><div class="char-role">🎵 月光奏鸣曲</div></div>
+                </div>
+                <div class="char-detail">
+                    <div class="fav-list"><i class="fas fa-heart heart-icon"></i> <strong>好感偏好</strong> · 八音盒｜乐谱手稿｜黑巧克力<br> <span class="highlight">❌ 嘈杂环境、电子音效</span></div>
+                    <div class="option-tip">🎶 秋季音乐会选项 <span class="good-choice">✔ 鼓励她创作原创曲目 +18好感，解锁合唱剧情</span></div>
+                    <div class="option-tip">🎭 剧院后台 <span class="good-choice">✔ “帮助她找遗失的琴谱” 获得特殊饰品</span></div>
+                    <div class="option-tip">✨ 完美结局所需：好感度≥88，且在第三章选择“支持巡回演出与陪伴平衡”</div>
+                </div>
+            </div>
+            <!-- 角色4: Oliver 神秘学者 -->
+            <div class="char-card">
+                <div class="char-header">
+                    <div class="char-avatar"><i class="fas fa-moon"></i></div>
+                    <div><div class="char-name">奥利弗 · Oliver</div><div class="char-role">🔮 星辰观测者</div></div>
+                </div>
+                <div class="char-detail">
+                    <div class="fav-list"><i class="fas fa-heart heart-icon"></i> <strong>好感偏好</strong> · 星座图鉴｜星尘茶｜古旧罗盘<br> 讨厌：快节奏、嘈杂街区</div>
+                    <div class="option-tip">✨ 观星台谜题 <span class="good-choice">✔ 选择“分析与神话之间的联系” 好感+10 且获得隐藏线索</span></div>
+                    <div class="option-tip">📜 秘密档案事件 <span class="good-choice">✔ “帮忙破译古籍” 触发额外心之碎片</span></div>
+                    <div class="option-tip">🌌 星辰结局：好感80以上，集齐三种星象道具→ 解锁特殊结局「永恒轨迹」</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关键选项 & 结局条件 双栏布局 -->
+    <div class="two-columns">
+        <!-- 左侧: 关键节点指南 -->
+        <div class="card">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+                <i class="fas fa-code-branch" style="font-size: 1.8rem; color:#e67a6b;"></i>
+                <h3 style="font-weight: 700; font-size: 1.4rem;">🗺️ 关键选择 · 命运分支</h3>
+            </div>
+            <ul class="event-list">
+                <li><span class="event-date">春1周</span> <span><strong>「重建钟楼」募捐</strong> — 决定捐款数额：<span class="good-choice">＞300金币</span> 全角色好感+5，获得「小镇声望」后续开启隐藏对话。</span></li>
+                <li><span class="event-date">夏祭日</span> <span><strong>烟花大会邀请谁</strong> → 重要分支！邀请对象锁定主要路线，且影响夏日特殊CG。 <span class="good-choice">根据攻略角色选择对应之人，如果不选则进入友谊线</span></span></li>
+                <li><span class="event-date">秋·暴风雨</span> <span><strong>救援事件</strong> 选项：帮助Emma抢救书籍 / 协助Liam保护花园 / 陪Sophia安抚宠物 / Oliver寻找器材。<br>选择的角色好感+25，关键结局解锁必要条件。</span></li>
+                <li><span class="event-date">冬·星祈祭</span> <span>送礼+真心话选项：正确告白时机→ 回答“我一直注视着你” 大幅提升恋人线。若综合好感＞90则触发完美告白CG</span></li>
+            </ul>
+            <div class="tips-box" style="margin-top: 12px;">
+                <i class="fas fa-lightbulb" style="font-size: 1.6rem; color:#e9b35f;"></i>
+                <div><strong>💡 好感运营奥义</strong><br>• 每周赠送最爱礼物一次，额外对话触发隐藏事件。<br>• 尽量参与每个角色的支线任务，错过会损失关键flag。<br>• 多存读档，MVP攻略已标出最容易错过的“暴风雨救援”。</div>
+            </div>
+        </div>
+
+        <!-- 右侧: 全结局条件 -->
+        <div class="card">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+                <i class="fas fa-flag-checkered" style="font-size: 1.8rem; color:#e67a6b;"></i>
+                <h3 style="font-weight: 700; font-size: 1.4rem;">🏆 全结局一览 & 达成基准</h3>
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <div class="ending-badge"><i class="fas fa-crown"></i> 真·心之归宿结局</div>
+                <p style="margin-bottom: 12px;">任意单一角色好感≥92，完成全部个人事件+心之碎片全收集，并在终章选择告白。结局全员祝贺CG，小镇恢复永久光芒。</p>
+                <div class="ending-badge"><i class="fas fa-hand-holding-heart"></i> 友情永恒结局</div>
+                <p style="margin-bottom: 12px;">全体角色好感≥65，未达成单人告白条件，最终集会触发“心托邦伙伴约定”，解锁友情奖杯。</p>
+                <div class="ending-badge"><i class="fas fa-moon"></i> 星辰独白结局</div>
+                <p>主线比较独立，没有专精任何角色，但收集12个“繁星记忆”。孤独但富有哲思的结尾，解锁隐藏成就。</p>
+                <div class="ending-badge"><i class="fas fa-dove"></i> 复苏之翼结局（真·隐藏）</div>
+                <p>条件苛刻：需触发所有角色支线+捐赠全部城镇修复基金, 最终获得“心核觉醒”，全员好感85以上达成城镇复兴，无CP但开放式感动结局。</p>
+            </div>
+            <hr style="border-color:#ffded0; margin: 12px 0;">
+            <div><i class="fas fa-chart-line"></i> <strong>好感度阈值速查</strong> ：普通朋友(30~49)｜亲密友人(50~74)｜心动状态(75~89)｜誓约之恋(≥90)</div>
+        </div>
+    </div>
+
+    <!-- 实用道具/资源清单 + 小贴士 -->
+    <div class="card" style="margin-bottom: 2rem;">
+        <div class="section-title" style="margin-bottom: 0.8rem;">
+            <i class="fas fa-box-open"></i> 
+            📦 攻略补给库 · 心之资源
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between;">
+            <div style="flex:1; min-width: 180px;">
+                <h4><i class="fas fa-gifts heart-icon"></i> 最优礼物速查</h4>
+                <ul style="margin-left: 1.2rem; margin-top: 8px;">
+                    <li>Emma → 薰衣草香包 / 精装诗集</li>
+                    <li>Liam → 古董园艺铲 / 玫瑰精油</li>
+                    <li>Sophia → 水晶音乐盒 / 手写乐谱</li>
+                    <li>Oliver → 星盘复制品 / 月光石</li>
+                </ul>
+            </div>
+            <div style="flex:1; min-width: 180px;">
+                <h4><i class="fas fa-calendar-week"></i> 不可错过之日</h4>
+                <ul style="margin-left: 1.2rem; margin-top: 8px;">
+                    <li>春22日 · 花见祭 (全角色限时对话)</li>
+                    <li>夏15日 · 沙滩寻宝 (可获珍贵道具)</li>
+                    <li>秋8日 · 丰收晚宴 (集体好感UP)</li>
+                    <li>冬24日 · 星夜告白限定</li>
+                </ul>
+            </div>
+            <div style="flex:1; min-width: 180px;">
+                <h4><i class="fas fa-gamepad"></i> 效率运营技巧</h4>
+                <p style="font-size: 0.85rem;">前期集中解锁地图区域“回音泉”、“心木林”可增加额外行动点；每天清晨送礼不消耗时间，优先完成角色委托任务获得“心形护符”提升好感度获取率15%。</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 特别Mvp提示&版本说明 -->
+    <div style="background: #ffefe6; border-radius: 2rem; padding: 1rem 1.6rem; margin-top: 0.5rem;">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between;">
+            <div><i class="fas fa-chalkboard-user" style="color:#d17a66;"></i> <strong>MVP 攻略战版本 v1.0</strong> — 涵盖核心角色指南/关键选项/结局树，基于真实玩家痛点设计。</div>
+            <div><i class="fas fa-comment-dots"></i> 下一迭代前瞻：交互式好感计算器、分支路线图、隐藏剧情地图。</div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="far fa-copyright"></i> 攻略站为粉丝向作品 · Hearttopia 同好支援站  |  数据基于1.0版本  |  心之所向，皆为暖乡 🌸
+    </footer>
+</div>
+
+</body>
+</html>
